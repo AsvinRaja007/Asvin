@@ -1,12 +1,12 @@
 
 import random
 
-print("🎲 Welcome to Dice Rolling Game!")
+print("🎲 Welcome to the Dice Rolling Game!")
 
 while True:
     input("Press Enter to roll the dice...")
 
-    dice = random.randint(1, 6)
+    dice = random.randint(1, 8)
 
     print("You rolled:", dice)
 
