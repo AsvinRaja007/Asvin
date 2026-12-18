@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ground Report: Community Environment Problems</title>
+<meta name="claude:search" content="Community noticeboard where anyone uploads a photo of a local environmental problem such as garbage dumps, polluted water, plastic waste, illegal burning or broken drains. Volunteers see every report in a shared feed, join a cleanup, and mark it resolved with an after photo. Similar to a civic issue reporting or cleanup volunteering app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9eff0;--card:#fff;--ink:#13262f;--mute:#566b73;--line:#cbd7da;--teal:#0f766e;--onteal:#fff;--hot:#c8431f;--sun:#f2b705;--ok:#2e7d32;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a1f;--card:#15262d;--ink:#e6eef0;--mute:#93a9b1;--line:#27404a;--teal:#3fc1b4;--onteal:#06201d;--hot:#ff8a65;--sun:#f2b705;--ok:#7fd18a}}
+:root[data-theme="dark"]{--bg:#0e1a1f;--card:#15262d;--ink:#e6eef0;--mute:#93a9b1;--line:#27404a;--teal:#3fc1b4;--onteal:#06201d;--hot:#ff8a65;--sun:#f2b705;--ok:#7fd18a}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.5 "Public Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0b5d57;z-index:30}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;margin:0;line-height:1.1}
+h1{font-size:clamp(2.1rem,6vw,3.5rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.5rem}
+h3{font-size:1.2rem}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:31;background:linear-gradient(90deg,#0b5d57,#1e8e5a 50%,#2a7fb8);color:#fff}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.logo{font:700 1.3rem "Familjen Grotesk",sans-serif;margin-right:auto}
+.btn{background:var(--teal);color:var(--onteal);border:0;border-radius:6px;padding:10px 18px;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:.9rem}
+.btn.hot{background:var(--hot);color:#fff}
+.btn:disabled{opacity:.5;cursor:wait}
+.hero{padding:44px 0 24px;display:flex;gap:28px;flex-wrap:wrap;align-items:end;justify-content:space-between}
+.hero p{max-width:48ch;color:var(--mute);font-size:1.1rem;margin:12px 0 0}
+.stats{display:flex;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-width:96px}
+.stat b{display:block;font:700 1.9rem "Familjen Grotesk",sans-serif}
+.stat span{color:var(--mute);font-size:.9rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+#rep{margin-bottom:24px;border-top:8px solid var(--hot)}
+.form label{display:block;font-weight:600;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.drop{display:grid;place-items:center;min-height:170px;border:2px dashed var(--mute);border-radius:8px;cursor:pointer;text-align:center;padding:12px;overflow:hidden;background:var(--bg)}
+.drop img{max-width:100%;max-height:260px;border-radius:6px}
+.err{color:var(--hot);font-size:.92rem;min-height:1.2em;margin-top:6px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px;align-items:center}
+.bar select{width:auto}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;padding-bottom:50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.ba figure{margin:0;position:relative}
+.ba figcaption{position:absolute;left:6px;bottom:6px;background:var(--ink);color:#fff;font-size:.8rem;padding:1px 8px;border-radius:99px}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:.85rem;font-weight:600}
+.pill{border-radius:99px;padding:1px 10px;border:1.5px solid var(--line)}
+.pill.high{background:var(--hot);color:#fff;border-color:var(--hot)}
+.pill.med{background:var(--sun);color:#13262f;border-color:var(--sun)}
+.pill.st-resolved{color:var(--ok);border-color:var(--ok)}
+.pill.st-progress{color:var(--teal);border-color:var(--teal)}
+.card p{margin:0;color:var(--mute);font-size:.95rem}
+.sm{font-size:.88rem;color:var(--mute)}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.empty{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--mute)}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:380px;width:92%}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+:root{--tint:#bfe9e3}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--tint:#0f3b3a}}:root[data-theme=dark]{--tint:#0f3b3a}body{background:var(--bg) linear-gradient(180deg,var(--tint),transparent 480px) no-repeat}.scene{margin:18px 0 0;border-radius:16px;overflow:hidden;height:clamp(150px,27vw,270px);box-shadow:0 8px 24px rgba(15,90,100,.25)}.scene svg{display:block}.cloud.c1{animation:drift 38s linear infinite alternate}.cloud.c2{animation:drift 52s linear infinite alternate-reverse}@keyframes drift{to{transform:translateX(140px)}}.waves{animation:wv 3s linear infinite}.waves.w2{animation-duration:4.5s;animation-direction:reverse}@keyframes wv{to{transform:translateX(100px)}}.sw{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}.bird{animation:fly 16s linear infinite}@keyframes fly{from{transform:translate(-80px,0)}to{transform:translate(1100px,-50px)}}.btn{transition:transform .15s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.pulse{animation:pr 2.2s infinite}@keyframes pr{0%{box-shadow:0 0 0 0 rgba(255,138,101,.7)}70%,100%{box-shadow:0 0 0 14px rgba(255,138,101,0)}}.stat{border-top:5px solid var(--c,var(--teal))}.stat:nth-child(1){--c:#f59e0b}.stat:nth-child(2){--c:#1d6fb8}.stat:nth-child(3){--c:#15803d}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 24px}.st{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:14px;display:grid;grid-template-columns:52px 1fr;column-gap:12px;align-items:center}.st .ic{grid-row:span 2;width:52px;height:52px;transition:transform .3s}.st:hover .ic{transform:rotate(-8deg) scale(1.12)}.st span{color:var(--mute);font-size:.92rem}.card{border-top:6px solid var(--c,var(--teal));transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(15,60,70,.2)}.card img{transition:transform .5s}.card:hover img{transform:scale(1.05)}.pill.cat{color:#fff}.pill.st-open{background:#fff3d6;color:#9a5b00;border-color:#f59e0b}.pill.st-progress{background:#dff3f1;color:#0b5d57;border-color:#0b5d57}.pill.st-resolved{background:#e2f5e3;color:#166534;border-color:#166534}.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0)*70ms)}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}}.sprout{display:block;margin:0 auto 10px;animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}.lens{animation:lens 2s ease-in-out infinite}@keyframes lens{50%{fill:#7dd3fc}}.spin{transform-box:fill-box;transform-origin:50% 50%;animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.cf{position:fixed;top:-14px;width:9px;height:14px;border-radius:2px;z-index:60;pointer-events:none;animation:fall 2s ease-in forwards}@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--rot))}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}@media(max-width:640px){.how{grid-template-columns:1fr}}@media(max-width:640px){.two{grid-template-columns:1fr}.stat{min-width:0;flex:1}.stats{width:100%}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="logo">Ground Report</span><button class="btn hot pulse" id="open">Report a problem</button></div></header>
+<main class="wrap">
+<div class='scene' aria-hidden='true'><svg viewBox='0 0 1000 300' preserveAspectRatio='xMidYMid slice' width='100%' height='100%'><defs><linearGradient id='sk' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#3fa9e6'/><stop offset='1' stop-color='#d9f5ee'/></linearGradient><linearGradient id='wt' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#4cc3dc'/><stop offset='1' stop-color='#1b7fa8'/></linearGradient><g id='t'><rect x='-4' y='26' width='8' height='34' fill='#7a4b24'/><circle cy='10' r='28' fill='#1f8a47'/><circle cx='-16' cy='28' r='17' fill='#2aa357'/><circle cx='16' cy='28' r='17' fill='#2aa357'/></g></defs><rect width='1000' height='300' fill='url(#sk)'/><g transform='translate(850 72)'><g><animateTransform attributeName='transform' type='rotate' from='0' to='360' dur='24s' repeatCount='indefinite'/><path d='M0-52V-68M0 52V68M-52 0H-68M52 0H68M37 37l11 11M-37-37l-11-11M37-37l11-11M-37 37l-11 11' stroke='#ffd23f' stroke-width='5' stroke-linecap='round'/></g><circle r='36' fill='#ffd23f'/></g><g class='cloud c1' fill='#fff' opacity='.92'><ellipse cx='170' cy='72' rx='48' ry='16'/><ellipse cx='198' cy='58' rx='30' ry='18'/><ellipse cx='140' cy='64' rx='26' ry='14'/></g><g class='cloud c2' fill='#fff' opacity='.85'><ellipse cx='560' cy='44' rx='42' ry='13'/><ellipse cx='585' cy='32' rx='26' ry='15'/><ellipse cx='535' cy='38' rx='22' ry='11'/></g><g transform='translate(0 60)'><g class='bird'><path d='M0 0q8-9 16 0q8-9 16 0' fill='none' stroke='#13262f' stroke-width='2.5' stroke-linecap='round'/></g></g><g transform='translate(0 100)'><g class='bird' style='animation-delay:-7s'><path d='M0 0q8-9 16 0q8-9 16 0' fill='none' stroke='#13262f' stroke-width='2.5' stroke-linecap='round'/></g></g><path d='M0 200Q160 130 330 185T650 170T1000 175V300H0Z' fill='#86d48a'/><g transform='translate(500 138)'><path d='M-3 0h6l3 84h-12z' fill='#fff'/><g><animateTransform attributeName='transform' type='rotate' from='0' to='360' dur='7s' repeatCount='indefinite'/><path id='bl' d='M0 0L-5-46L5-46z' fill='#fff'/><use href='#bl' transform='rotate(120)'/><use href='#bl' transform='rotate(240)'/></g><circle r='5' fill='#e5e7eb'/></g><path d='M0 235Q220 180 440 228T830 220T1000 232V300H0Z' fill='#3fae5a'/><g transform='translate(90 200)'><g class='sw'><use href='#t'/></g></g><g transform='translate(155 214) scale(.8)'><g class='sw' style='animation-delay:-1.5s'><use href='#t'/></g></g><g transform='translate(330 208)'><g class='sw' style='animation-delay:-2.5s'><use href='#t'/></g></g><g transform='translate(700 196)'><g class='sw' style='animation-delay:-.8s'><use href='#t'/></g></g><g transform='translate(800 212) scale(.85)'><g class='sw' style='animation-delay:-3s'><use href='#t'/></g></g><g transform='translate(940 200)'><g class='sw' style='animation-delay:-2s'><use href='#t'/></g></g><rect y='264' width='1000' height='36' fill='url(#wt)'/><g class='waves'><path d='M-100 276q25-9 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0' fill='none' stroke='#fff' stroke-opacity='.7' stroke-width='3'/></g><g class='waves w2'><path d='M-100 290q25-9 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0' fill='none' stroke='#fff' stroke-opacity='.45' stroke-width='3'/></g></svg></div>
+<div class="hero">
+<div><h1>See a problem outside? Show everyone who can fix it.</h1><p>Upload a photo of garbage, dirty water, burning waste or a blocked drain. Volunteers see it here, join the cleanup, and post an after photo when it is done.</p></div>
+<div class="stats" aria-live="polite"><div class="stat"><b id="s1">0</b><span>Open</span></div><div class="stat"><b id="s2">0</b><span>Volunteers</span></div><div class="stat"><b id="s3">0</b><span>Resolved</span></div></div>
+</div>
+
+<div class='how'><div class='st' style='--c:#f59e0b'><svg class='ic' viewBox='0 0 48 48'><rect x='6' y='14' width='36' height='24' rx='5' fill='#f59e0b'/><rect x='16' y='9' width='10' height='6' rx='2' fill='#b45309'/><circle cx='24' cy='26' r='8' fill='#fff'/><circle class='lens' cx='24' cy='26' r='4.5' fill='#1d6fb8'/></svg><b>Snap it</b><span>Add a photo and the place.</span></div><div class='st' style='--c:#1d6fb8'><svg class='ic' viewBox='0 0 48 48'><circle cx='24' cy='13' r='7' fill='#0ea5e9'/><circle cx='11' cy='19' r='5' fill='#1d6fb8'/><circle cx='37' cy='19' r='5' fill='#38bdf8'/><path d='M2 40c0-8 5-12 9-12s9 4 9 12zM28 40c0-8 5-12 9-12s9 4 9 12z' fill='#1d6fb8' opacity='.85'/><path d='M12 42c0-9 5-15 12-15s12 6 12 15z' fill='#0ea5e9'/></svg><b>Volunteers join</b><span>Everyone nearby sees it.</span></div><div class='st' style='--c:#15803d'><svg class='ic' viewBox='0 0 48 48'><path d='M8 38C8 18 20 8 40 8c0 20-10 32-30 32z' fill='#22c55e'/><path d='M10 38C18 26 26 20 36 14' stroke='#14532d' stroke-width='3' fill='none' stroke-linecap='round'/><path class='spin' d='M38 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' fill='#facc15'/></svg><b>Clean and prove it</b><span>Post an after photo.</span></div></div>
+<form class="panel form" id="rep" hidden novalidate>
+<h2>Report a problem</h2>
+<label for="file">Photo of the problem</label>
+<label class="drop" for="file" id="drop"><span>Tap to take or choose a photo</span></label>
+<input type="file" id="file" accept="image/*" hidden>
+<label for="title">What is the problem?</label><input id="title" maxlength="80" placeholder="Plastic waste dumped beside the canal">
+<div class="two">
+<div><label for="cat">Type</label><select id="cat"><option>Garbage dump</option><option>Water pollution</option><option>Plastic waste</option><option>Air pollution or burning</option><option>Drain or sewage</option><option>Tree or green space</option><option>Other</option></select></div>
+<div><label for="sev">How serious?</label><select id="sev"><option value="low">Low, can wait</option><option value="med" selected>Medium</option><option value="high">High, health risk</option></select></div>
+</div>
+<label for="place">Where exactly?</label><input id="place" maxlength="120" placeholder="Street, landmark, village or town">
+<label for="desc">Details (optional)</label><textarea id="desc" rows="3" maxlength="400"></textarea>
+<label for="by">Your name (shown to volunteers)</label><input id="by" maxlength="40" autocomplete="name">
+<div class="err" id="err" role="alert"></div>
+<div style="display:flex;gap:10px;margin-top:8px"><button class="btn hot" id="send">Post report</button><button type="button" class="btn alt" id="cancel" style="color:var(--ink)">Cancel</button></div>
+<p class="sm">Do not photograph people's faces or house numbers. Reports are visible to everyone who opens this page.</p>
+</form>
+
+<div class="bar"><select id="fc" aria-label="Filter by type"><option value="">All types</option></select><select id="fs" aria-label="Filter by status"><option value="">All statuses</option><option value="open">Needs volunteers</option><option value="progress">Volunteers joined</option><option value="resolved">Resolved</option></select></div>
+<div class="feed" id="feed" aria-live="polite"><div class="empty">Loading reports…</div></div>
+</main>
+
+<dialog id="vd"><form method="dialog" class="form" id="vf"><h3>Join this cleanup</h3><label for="vn" style="display:block;font-weight:600;margin:12px 0 5px">Your name</label><input id="vn" maxlength="40" required><div style="display:flex;gap:10px;margin-top:14px"><button class="btn">I will help</button><button type="button" class="btn alt" id="vx" style="color:var(--ink)">Cancel</button></div></form></dialog>
+<input type="file" id="after" accept="image/*" hidden>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=[...$('#cat').options].map(o=>o.value);
+$('#fc').innerHTML+=CATS.map(c=>`<option>${esc(c)}</option>`).join('');
+let db=null,assets=null,canMod=false,reports=[],vols=[],photo=null,target=null,saving=false;
+const seen=new Set(),CC={'Garbage dump':'#b45309','Water pollution':'#1d6fb8','Plastic waste':'#7c3aed','Air pollution or burning':'#64748b','Drain or sewage':'#0e7490','Tree or green space':'#15803d','Other':'#475569'},IC={'Garbage dump':'🗑️','Water pollution':'💧','Plastic waste':'♻️','Air pollution or burning':'🔥','Drain or sewage':'🚰','Tree or green space':'🌳','Other':'🌍'};
+const SPROUT=`<svg class='sprout' viewBox='0 0 80 80' width='84' height='84' aria-hidden='true'><ellipse cx='40' cy='70' rx='26' ry='6' fill='#8a5a2b'/><path d='M40 70V38' stroke='#2e7d32' stroke-width='4' stroke-linecap='round'/><path d='M40 46C24 46 20 34 22 26c14 0 20 8 18 20z' fill='#43b05c'/><path d='M40 40c0-14 8-20 20-20 2 14-6 22-20 20z' fill='#7ed957'/></svg>`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(calm){const sv=document.querySelector('.scene svg');if(sv&&sv.pauseAnimations)sv.pauseAnimations()}
+function num(s,n){const el=$(s),from=+el.textContent||0;if(from===n||calm){el.textContent=n;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/600);el.textContent=Math.round(from+(n-from)*k);if(k<1)requestAnimationFrame(f)})(t0)}
+function burst(){if(calm)return;const c=['#f59e0b','#1d6fb8','#7c3aed','#15803d','#dc2626','#06b6d4'];for(let i=0;i<48;i++){const s=document.createElement('i');s.className='cf';s.style.cssText=`left:${Math.random()*100}vw;background:${c[i%6]};animation-delay:${Math.random()*.4}s;--dx:${Math.round(Math.random()*160-80)}px;--rot:${Math.round(Math.random()*720)}deg`;document.body.appendChild(s);setTimeout(()=>s.remove(),2600)}}
+const SEV={low:'Low',med:'Medium',high:'High risk'};
+const ST={open:'Needs volunteers',progress:'Volunteers joined',resolved:'Resolved'};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
+function ago(t){const m=Math.max(1,Math.round((Date.now()-t)/6e4));if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+' h ago';return Math.round(h/24)+' days ago'}
+const img=id=>/^[0-9a-f]{32}$/.test(id||'')?'/_blob/'+id:'';
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return ''}}
+
+function compress(file){return new Promise((ok,no)=>{
+ const u=URL.createObjectURL(file),i=new Image();
+ i.onload=()=>{const r=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('Could not read this photo.')),'image/jpeg',.82)};
+ i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('This file is not a supported image.'))};i.src=u})}
+async function upload(file){if(!assets)throw new Error('Photo upload is not available for your account. Ask the page owner for contributor access.');const b=await compress(file);const r=await assets.upload(b,{type:'image/jpeg'});return r.id}
+
+function status(r){return r.status==='resolved'?'resolved':(vols.some(v=>v.rid===r.id)?'progress':'open')}
+function draw(){
+ const fc=$('#fc').value,fs=$('#fs').value;
+ const list=reports.filter(r=>(!fc||r.cat===fc)&&(!fs||status(r)===fs));
+ num('#s1',reports.filter(r=>status(r)!=='resolved').length);
+ num('#s2',new Set(vols.map(v=>(v.name||'').toLowerCase())).size);
+ num('#s3',reports.filter(r=>r.status==='resolved').length);
+ $('#feed').innerHTML=list.length?list.map((r,i)=>{const fresh=!seen.has(r.id);seen.add(r.id);
+  const vs=vols.filter(v=>v.rid===r.id),st=status(r),names=[...new Set(vs.map(v=>v.name))];
+  const pic=r.status==='resolved'&&img(r.after)?`<div class="ba"><figure><img loading="lazy" src="${img(r.photo)}" alt="Before"><figcaption>Before</figcaption></figure><figure><img loading="lazy" src="${img(r.after)}" alt="After"><figcaption>After</figcaption></figure></div>`:`<img loading="lazy" src="${img(r.photo)}" alt="${esc(r.title)}">`;
+  const col=CC[r.cat]||'#475569';return `<article class="card ${fresh?'pop':''}" style="--c:${col};--i:${Math.min(i,8)}">${pic}<div class="body"><div class="meta"><span class="pill st-${st}">${ST[st]}</span><span class="pill ${esc(r.sev)}">${SEV[r.sev]||''}</span><span class="pill cat" style="background:${col};border-color:${col}">${IC[r.cat]||'🌍'} ${esc(r.cat)}</span></div>
+  <h3>${esc(r.title)}</h3><div class="sm">📍 ${esc(r.place)}</div>${r.desc?`<p>${esc(r.desc)}</p>`:''}
+  <div class="sm">Reported by ${esc(r.by||'a neighbour')}, ${ago(r.at)}</div>
+  <div class="sm">${names.length?`<b>${names.length} volunteer${names.length>1?'s':''}:</b> ${esc(names.slice(0,4).join(', '))}${names.length>4?' and more':''}`:'No volunteers yet'}</div>
+  <div class="act">${r.status!=='resolved'?`<button class="btn sm" data-join="${esc(r.id)}">I will help</button><button class="btn alt sm" style="color:var(--ink)" data-res="${esc(r.id)}">Mark resolved</button>`:''}${canMod?`<button class="btn alt sm" style="color:var(--hot)" data-del="${esc(r.id)}">Delete</button>`:''}</div></div></article>`}).join(''):`<div class="empty">${SPROUT}${reports.length?'No reports match these filters.':'No reports yet. Be the first to report a problem near you.'}</div>`}
+
+$('#open').onclick=()=>{$('#rep').hidden=false;$('#by').value=$('#by').value||store('gr_name');$('#title').focus();$('#rep').scrollIntoView()};
+$('#cancel').onclick=()=>{$('#rep').hidden=true};
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;photo=f;const u=URL.createObjectURL(f);$('#drop').innerHTML=`<img alt="Selected photo preview" src="${u}">`};
+$('#rep').addEventListener('submit',async e=>{e.preventDefault();if(saving)return;
+ const v={title:$('#title').value.trim(),place:$('#place').value.trim(),by:$('#by').value.trim()};
+ const er=$('#err');er.textContent='';
+ if(!photo)return er.textContent='Add a photo of the problem.';
+ if(v.title.length<5)return er.textContent='Describe the problem in a few words.';
+ if(v.place.length<3)return er.textContent='Say where the problem is.';
+ if(!db)return er.textContent='Shared storage is not available. Open this page from the owner’s link while signed in.';
+ saving=true;$('#send').disabled=true;$('#send').textContent='Uploading…';
+ try{const id=await upload(photo);
+  await db.collection('reports').add({title:v.title,place:v.place,by:v.by,cat:$('#cat').value,sev:$('#sev').value,desc:$('#desc').value.trim(),photo:id,status:'open',at:Date.now()});
+  store('gr_name',v.by);e.target.reset();photo=null;$('#drop').innerHTML='<span>Tap to take or choose a photo</span>';$('#rep').hidden=true;toast('Report posted for all volunteers');burst();window.scrollTo({top:0,behavior:'smooth'})
+ }catch(x){er.textContent=x.message||'Could not post the report. Please try again.'}
+ saving=false;$('#send').disabled=false;$('#send').textContent='Post report'});
+
+$('#feed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.join){target=d.join;$('#vn').value=store('gr_name');$('#vd').showModal()}
+ if(d.res){target=d.res;$('#after').click()}
+ if(d.del){if(b.dataset.armed){db.doc('reports/'+d.del).delete().then(()=>toast('Report deleted')).catch(()=>toast('Could not delete'))}else{b.dataset.armed=1;b.textContent='Tap again to delete'}}});
+$('#vx').onclick=()=>$('#vd').close();
+$('#vf').addEventListener('submit',async()=>{const n=$('#vn').value.trim();if(!n||!db)return;store('gr_name',n);
+ if(vols.some(v=>v.rid===target&&(v.name||'').toLowerCase()===n.toLowerCase()))return toast('You already joined this one');
+ try{await db.collection('volunteers').add({rid:target,name:n,at:Date.now()});toast('Thank you, '+n+'. The reporter and others can see you joined.')}catch(x){toast('Could not join. You may need contributor access.')}});
+$('#after').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!target)return;toast('Uploading after photo…');
+ try{const id=await upload(f);await db.doc('reports/'+target).update({status:'resolved',after:id,resolvedAt:Date.now()});toast('Marked resolved. Great work!');burst()}catch(x){toast(x.message||'Could not update the report')}};
+$('#fc').onchange=$('#fs').onchange=draw;
+
+(async()=>{
+ const t=setTimeout(()=>{if(!db)$('#feed').innerHTML='<div class="empty">Could not reach shared storage. Open this page while signed in to claude.ai, using the link its owner shared with you.</div>'},10000);
+ try{const c=window.claude;db=await c.use('db');assets=await c.use('assets');const u=await c.use('user');canMod=u?!!(await u.canEdit()):false}catch(x){}
+ clearTimeout(t);if(!db){$('#feed').innerHTML='<div class="empty">Shared storage is not available here. Open this page while signed in to claude.ai, using the link its owner shared with you.</div>';return}
+ const fail=()=>{$('#feed').innerHTML='<div class="empty">Could not load reports. Check your connection and reload.</div>'};
+ db.collection('reports').onSnapshot(s=>{reports=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));draw()},fail);
+ db.collection('volunteers').onSnapshot(s=>{vols=s.docs.map(d=>({id:d.id,...d.data()}));draw()},()=>{});
+ draw();
+})();
+</script>
+</body>
+</html>
